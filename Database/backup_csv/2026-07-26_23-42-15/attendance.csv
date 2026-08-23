@@ -1,0 +1,1 @@
+attendance_id,student_id,session_id,teacher_id,attendance_date,attendance_time,status,device_id,student_ip,network_verified,latitude,longitude,marked_at

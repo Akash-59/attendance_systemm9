@@ -1,0 +1,6 @@
+student_id,username,roll_number,full_name,father_name,email,password,department_id,program_id,batch_id,shift,semester_id,section_id,phone,proof_document,profile_pic,is_approved,approved_at,created_at
+43,akash,1,Akash,Mevo,khokher.akumar@gmail.com,123456,1,,1,Morning,6,1,03440371108,uploads/proofs/proof_6a6287a088998_1784842144.jpg,uploads/profile_pics/photo_6a6287a088f14_1784842144.jpg,1,"2026-07-24 02:47:15","2026-07-24 02:29:04"
+44,akash1,2,akash,Mevo,kr@gmail.com,123456,1,,1,Morning,6,1,3400893540,uploads/proofs/proof_6a6288b419dce_1784842420.jpg,uploads/profile_pics/photo_6a6288b41a2e0_1784842420.jpg,1,"2026-07-24 02:56:33","2026-07-24 02:33:40"
+45,abcd,2k23/it/90,"Rafique Ahmed","Qurban Ali",abc@usindh.edu.pk,123456,3,,4,Morning,1,1,,uploads/proofs/proof_6a6a2af71d800_1785342711.jpg,uploads/profile_pics/photo_6a6a2af71dc19_1785342711.jpg,1,"2026-07-29 21:32:20","2026-07-29 21:31:51"
+46,ak,11,ak,ak,abcd@gmail.com,123456,14,,1,Morning,6,2,+923378001160,uploads/proofs/proof_6a6d983898fde_1785567288.png,uploads/profile_pics/photo_6a6d9838995b7_1785567288.png,1,"2026-08-01 11:55:36","2026-08-01 11:54:48"
+47,Akash1122,67,Kumar,Mevo,khokher.akumarr@gmail.com,123456,1,,1,Morning,6,1,03440371108,uploads/proofs/proof_6a702bef54cdb_1785736175.png,uploads/profile_pics/photo_6a702bef55074_1785736175.png,1,"2026-08-03 10:50:54","2026-08-03 10:49:35"

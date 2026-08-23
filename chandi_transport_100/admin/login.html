@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login — Chandi University Transport</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">🚍</div>
+    <h2>Transport Admin</h2>
+    <p class="muted" style="margin-top:-8px;">Chandi University Smart Transport System</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="admin" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+       <button
+    type="button"
+    class="btn btn-outline-secondary btn-block mt-2"
+    onclick="window.location.href='../index.php';"
+    style="padding:16px; font-size:1.05rem;">
+    ← Go Back
+</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </form>
+  </div>
+</div>
+<script src="../assets/js/api.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const errEl = document.getElementById('errorMsg');
+  errEl.textContent = '';
+  const res = await apiCall('auth_login.php', { method: 'POST', body: { role: 'admin', username, password } });
+  if (res.success) {
+    window.location.href = 'dashboard.html';
+  } else {
+    errEl.textContent = res.error || 'Login failed';
+  }
+});
+</script>
+</body>
+</html>

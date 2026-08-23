@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transport — University of Sindh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#1a4d8f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="assets/student-premium.css">
+</head>
+<body class="student-app">
+
+<!-- Splash — decorative only, auto-hides after load -->
+<div class="su-splash" id="suSplash">
+  <div class="su-splash-badge">🚍</div>
+  <div class="su-splash-title">Chandi Transport</div>
+  <div class="su-splash-sub">University of Sindh</div>
+  <div class="su-splash-bar"></div>
+</div>
+
+<div class="su-appbar">
+  <div class="su-appbar-id">
+    <div class="su-appbar-mark">🚍</div>
+    <div class="su-appbar-text">
+      <h1>University of Sindh Transport</h1>
+      <div class="su-sub">Live Bus Tracking for Students</div>
+    </div>
+  </div>
+  <div class="su-appbar-actions">
+    <span class="su-clock" id="clock"></span>
+    <button type="button" class="su-icon-btn" id="suBackBtn" title="Go back" aria-label="Go back">⬅️</button>
+    <button type="button" class="su-icon-btn" id="suThemeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">🌙</button>
+  </div>
+</div>
+
+<div class="su-container">
+
+  <div class="card">
+    <div class="pill-toggle" id="directionToggle">
+      <button class="active" data-dir="onward">🏠 Home → University</button>
+      <button data-dir="return">🎓 University → Home</button>
+    </div>
+    <div class="field">
+      <label>Select your pickup location</label>
+      <select id="pickupSelect"><option value="">— Choose a location —</option></select>
+    </div>
+  </div>
+
+  <div class="card ai-panel" id="aiPanel" style="display:none;">
+    <div class="ai-title">🚍 Nearest Bus</div>
+    <div id="aiContent"></div>
+  </div>
+
+  <div class="card" id="mapCard">
+    <div class="su-map-header">
+      <h3>Live Map — All Active Buses</h3>
+      <span class="su-live-pill" id="liveUpdatedAt">Live</span>
+    </div>
+    <div class="fleet-summary-row" id="fleetSummaryRow"></div>
+    <div class="map-search-row">
+      <input type="text" id="stopSearchInput" class="map-search-input" placeholder="🔎 Search a stop (e.g. Qasimabad, City Gate)..." autocomplete="off">
+      <div id="stopSearchResults" class="map-search-results"></div>
+      <select id="routeFilterSelect" class="map-route-filter">
+        <option value="">All routes</option>
+      </select>
+      <button type="button" id="trafficToggleBtn" class="map-traffic-btn" title="Toggle live traffic" disabled>🚦 Traffic</button>
+    </div>
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-empty-overlay" id="mapEmptyOverlay" style="display:none;">
+        <div class="map-empty-box">
+          <div class="map-empty-icon">🚏</div>
+          <div class="map-empty-text" id="mapEmptyText"></div>
+        </div>
+      </div>
+      <div class="su-map-style-switch" role="group" aria-label="Map style">
+        <button type="button" id="suMapStyleStd" class="active">Standard</button>
+        <button type="button" id="suMapStyleSat">Satellite</button>
+      </div>
+      <button type="button" id="recenterBtn" class="recenter-btn" style="display:none;">🎯 Re-center on Bus</button>
+    </div>
+  </div>
+
+  <div class="su-sheet" id="suSheet">
+    <div class="su-sheet-handle-row" id="suSheetHandle"><div class="su-sheet-handle"></div></div>
+    <div class="su-sheet-body">
+
+      <div class="map-floating-card su-live-block" id="mapFloatingCard" style="display:none;"></div>
+
+      <div class="card" id="routeProgressCard" style="display:none;">
+        <div class="su-card-title">
+          <h3 id="routeProgressTitle" style="margin:0;">Route Progress</h3>
+          <span class="su-muted" id="routeProgressPercent"></span>
+        </div>
+        <div id="routeProgressStepper" class="route-stepper"></div>
+      </div>
+
+      <div class="card" id="busListCard" style="display:none;">
+        <div class="su-card-title"><h3 style="margin:0;">Buses Serving This Stop</h3></div>
+        <div id="busList"></div>
+      </div>
+
+      <div class="card empty-state" id="emptyState">
+        👆 Select your pickup location above to see live buses, ETAs, and route info.
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- <button type="button" class="su-sos-fab" data-nav="sos" data-coming-soon="SOS will be available once the emergency flow is wired up.">SOS</button> -->
+
+<!-- <div class="su-bottomnav">
+  <button type="button" class="su-nav-btn active" data-nav="live"><span class="su-nav-icon">🗺️</span>Live</button>
+  <button type="button" class="su-nav-btn" data-nav="trips" data-coming-soon="Trip history is coming soon.">
+    <span class="su-nav-icon">🕓</span>Trips</button>
+  <button type="button" class="su-nav-btn" data-nav="notifications" data-coming-soon="Notifications hub is coming soon.">
+    <span class="su-nav-icon">🔔</span>Alerts</button>
+  <button type="button" class="su-nav-btn" data-nav="profile" data-coming-soon="Profile & settings are coming soon.">
+    <span class="su-nav-icon">👤</span>Profile</button>
+</div> -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="assets/student.js"></script>
+<script src="assets/student-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* login.css — polished login screen */
+body {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0ea5e9 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255,255,255,0.10) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.card {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(17, 24, 39, 0.35);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #fff;
+    border-radius: 20px 20px 0 0 !important;
+    padding: 28px 24px;
+    border: none;
+    text-align: center;
+}
+
+.card-header h2, .card-header h3, .card-header h4 {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.card-body {
+    padding: 36px 32px;
+    background: #ffffff;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    padding: 12px 14px;
+    transition: all 0.25s ease;
+    background-color: #f9fafb;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #4f46e5;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.18);
+}
+
+.btn {
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border: none;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.45);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #059669 0%, #22c55e 100%);
+    border: none;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 163, 74, 0.4);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}

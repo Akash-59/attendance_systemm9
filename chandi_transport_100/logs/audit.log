@@ -1,0 +1,43 @@
+[2026-07-29 15:40:49] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-07-29 15:40:55] actor=driver:1 action=trip_resume context={"trip_id":12}
+[2026-07-29 16:44:52] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-29 16:47:52] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-07-29 16:48:08] actor=driver:1 action=trip_pause context={"trip_id":11}
+[2026-07-30 07:34:19] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-30 07:38:42] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-30 07:43:38] actor=driver:driver2 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-07-30 07:45:48] actor=admin:admin action=login_success context=[]
+[2026-07-30 10:11:18] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-30 10:17:34] actor=driver:driver2 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-30 10:17:40] actor=driver:2 action=trip_started context={"trip_id":15}
+[2026-07-30 10:22:09] actor=driver:2 action=sos_triggered context={"bus_id":2,"reason":"accident"}
+[2026-07-30 10:22:09] actor=driver:2 action=trip_emergency_start context={"trip_id":15}
+[2026-07-30 10:22:50] actor=admin:admin action=login_success context=[]
+[2026-07-30 10:23:02] actor=admin:1 action=sos_resolved context={"id":3}
+[2026-07-30 10:23:45] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-07-30 19:12:43] actor=admin:admin action=login_success context=[]
+[2026-07-30 19:13:19] actor=admin:1 action=sos_resolved context={"id":1}
+[2026-07-30 20:05:20] actor=admin:admin action=login_success context=[]
+[2026-07-30 20:17:51] actor=admin:1 action=driver_updated context={"id":1}
+[2026-07-30 20:19:07] actor=admin:1 action=driver_updated context={"id":1}
+[2026-07-30 20:37:30] actor=admin:admin action=login_success context=[]
+[2026-07-30 20:38:42] actor=admin:1 action=driver_updated context={"id":3}
+[2026-07-30 20:41:09] actor=admin:1 action=driver_updated context={"id":3}
+[2026-08-02 14:16:44] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-08-02 14:17:01] actor=driver:1 action=trip_started context={"trip_id":16}
+[2026-08-02 14:18:43] actor=driver:1 action=gps_rejected_jump context={"trip_id":16,"implied_kmh":125.1,"dist_m":69.5}
+[2026-08-02 15:05:51] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-08-02 15:42:36] actor=admin:admin action=login_success context=[]
+[2026-08-02 16:10:39] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-08-02 16:16:34] actor=driver:1 action=trip_pause context={"trip_id":16}
+[2026-08-02 16:16:37] actor=driver:1 action=trip_resume context={"trip_id":16}
+[2026-08-02 16:26:45] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Chrome"}
+[2026-08-02 16:27:08] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Chrome"}
+[2026-08-03 03:33:57] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Chrome"}
+[2026-08-03 03:34:04] actor=driver:1 action=trip_started context={"trip_id":17}
+[2026-08-03 05:22:53] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-08-03 05:27:29] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Chrome"}
+[2026-08-03 05:28:20] actor=driver:driver2 action=login_success context={"device":"Windows \u00b7 Edge"}
+[2026-08-03 05:30:32] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-08-03 05:35:30] actor=driver:driver1 action=login_success context={"device":"Android \u00b7 Chrome"}
+[2026-08-03 06:25:14] actor=driver:driver1 action=login_success context={"device":"Windows \u00b7 Chrome"}

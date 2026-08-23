@@ -1,0 +1,5 @@
+viewer_id,role,full_name,username,password,faculty_id,department_id,created_at
+5,VC,"Professor Dr. Fateh Muhammad Marri",vc,$2y$10$7VSM8AnpMQwJZ.rVXHPbV.4zz.XOhrzPTdgQ4m2mvvNhC2D935Tjy,,,"2026-07-24 02:58:47"
+7,HOD,"Arifa Bhutto",arifa,$2y$10$orlQXtU.HWQotD74DqhUG.691zWHfCRJjpsSlTCf6sBQVnvBUATEO,,1,"2026-07-24 03:08:44"
+8,HOD,"Abdul Waheed",waheed,$2y$10$ADlkVS8IpBabtd/acwp1cuPCflzZPLy66d6r9pEtGDyc3V6aYs0im,,3,"2026-07-24 03:09:10"
+9,Dean,"Prof. Dr. Lachhman Das Dhomeja",dean,$2y$10$RD9fIqnbmcwf/7v26YbK5uoaCPIpFBiN3mqK2vOWMSKZ.Y0sUx.Xe,5,,"2026-07-24 03:17:11"

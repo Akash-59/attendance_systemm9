@@ -1,0 +1,2 @@
+session_id,teacher_id,subject_id,program_id,semester_id,section_id,batch_id,shift,session_date,start_time,end_time,duration_minutes,qr_code,teacher_ip,teacher_network_prefix,qr_token,qr_token_expires_at,is_active,session_status,created_at
+7,5,4,,1,1,1,Morning,2026-07-25,02:00:00,02:10:00,10,6a63d28ba24c9_1784926859,192.168.18.3,192.168.18,5d1e1eeb1e230f96ca82a53bc3f9f886,"2026-07-25 02:01:44",1,active,"2026-07-25 02:00:59"

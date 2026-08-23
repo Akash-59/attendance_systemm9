@@ -1,0 +1,442 @@
+/* =====================================================================
+   STUDENT PORTAL — Premium UI theme
+   Scope: everything here lives under `body.student-app` so it can never
+   leak into /admin or /driver, which still load the original shared
+   assets/css/style.css untouched. No selector in this file is global.
+   Zero functional/business logic here — pure presentation + optional
+   client-only preferences (theme, map style, bottom-sheet position).
+   ===================================================================== */
+
+body.student-app {
+  --su-primary: #1a4d8f;
+  --su-primary-2: #2f6fc4;
+  --su-accent: #f7a600;
+  --su-success: #1e9e5a;
+  --su-danger: #d63333;
+  --su-warning: #e0a30d;
+
+  --su-bg: #eef2f8;
+  --su-bg-2: #e4eaf3;
+  --su-surface: #ffffff;
+  --su-surface-2: #f6f8fc;
+  --su-text: #10192b;
+  --su-muted: #64748b;
+  --su-border: #e3e8f0;
+  --su-glass: rgba(255, 255, 255, 0.72);
+  --su-glass-border: rgba(255, 255, 255, 0.45);
+
+  --su-r-sm: 12px;
+  --su-r-md: 18px;
+  --su-r-lg: 26px;
+  --su-r-xl: 32px;
+
+  --su-shadow-sm: 0 2px 8px rgba(16, 25, 43, 0.06);
+  --su-shadow-md: 0 10px 30px -12px rgba(16, 25, 43, 0.22);
+  --su-shadow-lg: 0 24px 60px -20px rgba(16, 25, 43, 0.32);
+
+  --su-font: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+
+  font-family: var(--su-font);
+  background: var(--su-bg);
+  color: var(--su-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.student-app[data-theme="dark"] {
+  --su-primary: #6ea3e8;
+  --su-primary-2: #4d8fe0;
+  --su-accent: #ffb734;
+  --su-success: #35c883;
+  --su-danger: #ff6b6b;
+  --su-warning: #f0b429;
+
+  --su-bg: #0b1220;
+  --su-bg-2: #0e1729;
+  --su-surface: #141f33;
+  --su-surface-2: #182338;
+  --su-text: #e9eff8;
+  --su-muted: #90a0b8;
+  --su-border: #223350;
+  --su-glass: rgba(20, 31, 51, 0.72);
+  --su-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body.student-app * { box-sizing: border-box; }
+body.student-app { margin: 0; min-height: 100vh; }
+body.student-app ::selection { background: var(--su-primary); color: #fff; }
+
+/* ---------------------------------------------------------------- */
+/* SPLASH                                                            */
+/* ---------------------------------------------------------------- */
+.su-splash {
+  position: fixed; inset: 0; z-index: 3000;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px;
+  background: radial-gradient(ellipse 900px 600px at 20% 0%, rgba(47,111,196,0.35), transparent 60%),
+              linear-gradient(160deg, #0b2545 0%, #081a35 100%);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.su-splash.su-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.su-splash-badge {
+  width: 84px; height: 84px; border-radius: 26px;
+  background: linear-gradient(135deg, #f7a600, #ffcf6b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; box-shadow: 0 18px 40px -14px rgba(247,166,0,0.55);
+  animation: su-splash-pop 0.7s cubic-bezier(.2,1.4,.4,1);
+}
+.su-splash-title { color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; }
+.su-splash-sub { color: #9fb4d1; font-size: 0.82rem; }
+.su-splash-bar { width: 140px; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.su-splash-bar::after {
+  content: ''; display: block; height: 100%; width: 40%; background: var(--su-accent); border-radius: 3px;
+  animation: su-splash-load 1.1s ease-in-out infinite;
+}
+@keyframes su-splash-pop { from { transform: scale(0.6) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes su-splash-load { 0% { transform: translateX(-100%);} 100% { transform: translateX(350%);} }
+
+/* ---------------------------------------------------------------- */
+/* TOP APP BAR                                                       */
+/* ---------------------------------------------------------------- */
+.su-appbar {
+  position: sticky; top: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 18px;
+  background: var(--su-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--su-glass-border);
+}
+.su-appbar-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.su-appbar-mark {
+  width: 40px; height: 40px; border-radius: 13px; flex: none;
+  background: linear-gradient(135deg, var(--su-primary), var(--su-primary-2));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; box-shadow: var(--su-shadow-sm);
+}
+.su-appbar-text h1 {
+  margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.su-appbar-text .su-sub { font-size: 0.72rem; color: var(--su-muted); font-weight: 600; }
+.su-appbar-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.su-clock {
+  font-size: 0.76rem; font-weight: 700; color: var(--su-muted);
+  padding: 6px 10px; border-radius: 20px; background: var(--su-surface-2); border: 1px solid var(--su-border);
+  display: none;
+}
+@media (min-width: 480px) { .su-clock { display: inline-block; } }
+.su-icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--su-border);
+  background: var(--su-surface-2); color: var(--su-text); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.su-icon-btn:active { transform: scale(0.92); }
+.su-icon-btn:hover { background: var(--su-border); }
+
+/* ---------------------------------------------------------------- */
+/* LAYOUT / CARDS                                                    */
+/* ---------------------------------------------------------------- */
+.su-container { max-width: 1200px; margin: 0 auto; padding: 16px 16px 100px; }
+
+body.student-app .card {
+  background: var(--su-surface);
+  border: 1px solid var(--su-border);
+  border-radius: var(--su-r-lg);
+  box-shadow: var(--su-shadow-sm);
+  padding: 18px;
+  margin-bottom: 16px;
+  animation: su-rise 0.45s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes su-rise { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+
+body.student-app .card h3 { font-family: var(--su-font); letter-spacing: -0.01em; }
+.su-card-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 12px; font-size: 1rem; font-weight: 800;
+}
+.su-card-title .su-muted { font-size: 0.76rem; font-weight: 600; color: var(--su-muted); }
+
+/* Segmented pill toggle */
+body.student-app .pill-toggle {
+  display: flex; background: var(--su-surface-2); border-radius: 999px; padding: 5px; gap: 4px;
+  border: 1px solid var(--su-border);
+}
+body.student-app .pill-toggle button {
+  flex: 1; border: none; background: none; padding: 11px 10px; border-radius: 999px;
+  cursor: pointer; font-weight: 700; font-size: 0.84rem; color: var(--su-muted);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+body.student-app .pill-toggle button.active {
+  background: linear-gradient(135deg, var(--su-primary), var(--su-primary-2));
+  color: #fff; box-shadow: 0 8px 18px -8px rgba(26,77,143,0.6);
+}
+
+body.student-app label { font-size: 0.76rem; font-weight: 700; color: var(--su-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+body.student-app .field { margin-bottom: 0; margin-top: 14px; }
+body.student-app select, body.student-app input[type="text"] {
+  width: 100%; padding: 12px 14px; border-radius: var(--su-r-sm);
+  border: 1.5px solid var(--su-border); background: var(--su-surface-2); color: var(--su-text);
+  font-size: 0.9rem; font-family: var(--su-font); font-weight: 600;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.student-app select:focus, body.student-app input[type="text"]:focus {
+  outline: none; border-color: var(--su-primary-2); box-shadow: 0 0 0 4px rgba(47,111,196,0.15);
+}
+
+/* AI panel */
+body.student-app .ai-panel {
+  background: linear-gradient(135deg, rgba(26,77,143,0.08), rgba(247,166,0,0.08));
+  border: 1px solid rgba(26,77,143,0.18);
+  position: relative; overflow: hidden;
+}
+body.student-app .ai-panel::before {
+  content: ''; position: absolute; top: -40%; right: -10%; width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,166,0,0.25), transparent 70%);
+}
+body.student-app .ai-title { font-weight: 800; color: var(--su-primary); display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+body.student-app[data-theme="dark"] .ai-title { color: var(--su-primary); }
+
+/* ---------------------------------------------------------------- */
+/* LIVE TRACKING — hero map card                                     */
+/* ---------------------------------------------------------------- */
+#mapCard { padding: 0; overflow: hidden; border-radius: var(--su-r-xl); }
+.su-map-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 16px 18px 10px;
+}
+.su-map-header h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+.su-live-pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 800;
+  color: var(--su-success); background: rgba(30,158,90,0.12); padding: 4px 10px; border-radius: 999px;
+}
+.su-live-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--su-success); animation: su-pulse-dot 1.6s ease-in-out infinite; }
+@keyframes su-pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(30,158,90,0.5);} 50% { box-shadow: 0 0 0 5px rgba(30,158,90,0);} }
+
+.fleet-summary-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 18px 12px; }
+.fleet-summary-chip {
+  font-size: 0.74rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  background: var(--su-surface-2); border: 1px solid var(--su-border); color: var(--su-text);
+}
+
+.map-search-row {
+  display: flex; gap: 8px; padding: 0 18px 14px; position: relative; flex-wrap: wrap;
+}
+.map-search-input {
+  flex: 1 1 200px; min-width: 0; padding: 11px 14px; border-radius: 14px;
+  border: 1.5px solid var(--su-border); background: var(--su-surface-2); color: var(--su-text);
+  font-size: 0.86rem; font-family: var(--su-font); font-weight: 600;
+}
+.map-search-input:focus { outline: none; border-color: var(--su-primary-2); }
+.map-route-filter {
+  padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--su-border);
+  background: var(--su-surface-2); color: var(--su-text); font-weight: 700; font-size: 0.82rem; max-width: 150px;
+}
+.map-traffic-btn {
+  padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--su-border);
+  background: var(--su-surface-2); color: var(--su-text); font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+}
+.map-traffic-btn.active { background: var(--su-accent); color: #26160a; border-color: var(--su-accent); }
+.map-search-results {
+  position: absolute; top: 100%; left: 18px; right: 18px; margin-top: 4px;
+  background: var(--su-surface); border: 1px solid var(--su-border); border-radius: 14px;
+  box-shadow: var(--su-shadow-md); z-index: 900; max-height: 220px; overflow-y: auto; display: none;
+}
+.map-search-results.show { display: block; animation: su-rise 0.2s ease both; }
+.map-search-result-item { padding: 10px 14px; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+.map-search-result-item:hover { background: var(--su-surface-2); }
+.map-search-empty { padding: 10px 14px; font-size: 0.82rem; color: var(--su-muted); }
+
+.map-wrap { position: relative; }
+
+/* Shown ON TOP of the map (map stays visible/centered underneath) when a
+   pickup stop is selected but no active bus currently qualifies for it —
+   i.e. the "empty map" case from the filtering spec. Pointer-events stay
+   off on the wrapper so the map underneath is still pannable/zoomable;
+   only the little card itself is opaque. */
+.map-empty-overlay {
+  position: absolute; inset: 0; z-index: 470;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 18px; pointer-events: none;
+}
+.map-empty-box {
+  pointer-events: auto;
+  max-width: 86%;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--su-glass); backdrop-filter: blur(12px);
+  border: 1px solid var(--su-glass-border); border-radius: 16px;
+  box-shadow: var(--su-shadow-md);
+  padding: 12px 16px;
+}
+.map-empty-icon { font-size: 1.3rem; line-height: 1; }
+.map-empty-text { font-size: 0.85rem; font-weight: 700; color: var(--su-text); }
+#map { width: 100%; height: 62vh; min-height: 420px; max-height: 720px; }
+@media (min-width: 900px) { #map { height: 68vh; } }
+
+/* Map style switcher — Standard / Satellite (UI only; swaps a Leaflet
+   tile layer, no GPS/business logic involved) */
+.su-map-style-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 480;
+  display: flex; background: var(--su-glass); backdrop-filter: blur(12px);
+  border: 1px solid var(--su-glass-border); border-radius: 999px; padding: 4px;
+  box-shadow: var(--su-shadow-md);
+}
+.su-map-style-switch button {
+  border: none; background: none; padding: 7px 13px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; color: var(--su-text); cursor: pointer;
+}
+.su-map-style-switch button.active { background: var(--su-primary); color: #fff; }
+
+.recenter-btn {
+  position: absolute; bottom: 18px; left: 14px; z-index: 480;
+  background: var(--su-glass); backdrop-filter: blur(12px); border: 1px solid var(--su-glass-border);
+  border-radius: 999px; padding: 10px 16px; font-size: 0.8rem; font-weight: 800; color: var(--su-primary);
+  box-shadow: var(--su-shadow-md); cursor: pointer;
+}
+.recenter-btn:active { transform: scale(0.96); }
+
+/* ---------------------------------------------------------------- */
+/* BOTTOM SHEET (Google-Maps style draggable panel)                  */
+/* ---------------------------------------------------------------- */
+.su-sheet {
+  position: relative; margin-top: -22px; z-index: 50;
+  background: var(--su-surface);
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -18px 40px -24px rgba(16,25,43,0.35);
+  border: 1px solid var(--su-border); border-bottom: none;
+}
+.su-sheet-handle-row { display: flex; justify-content: center; padding: 10px 0 4px; cursor: grab; touch-action: none; }
+.su-sheet-handle { width: 42px; height: 5px; border-radius: 4px; background: var(--su-border); }
+.su-sheet-body { padding: 4px 18px 18px; }
+
+/* Live status floating-card content, restyled as a sheet section.
+   Explicitly overrides every positioning property the shared style.css
+   sets for `.map-floating-card` (position/top/left/right/z-index/max-width),
+   since here it's a normal block inside the sheet, not an overlay on the map. */
+#mapFloatingCard.su-live-block {
+  position: static; top: auto; left: auto; right: auto; max-width: none; z-index: auto;
+  display: block; background: var(--su-surface-2); border: 1px solid var(--su-border);
+  border-radius: var(--su-r-md); padding: 14px 16px; margin-bottom: 14px; animation: su-rise 0.3s ease both;
+}
+.fc-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; }
+.fc-metrics { gap: 14px; margin-top: 4px; font-weight: 700; color: var(--su-text); }
+.fc-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--su-muted); }
+.fc-status-dot.online { background: var(--su-success); box-shadow: 0 0 0 4px rgba(30,158,90,0.18); }
+.fc-status-dot.offline { background: var(--su-muted); }
+.fc-status-text { font-weight: 800; font-size: 0.92rem; margin: 6px 0 4px; }
+.fc-accuracy-note { font-size: 0.74rem; color: var(--su-muted); margin-top: 6px; }
+.fc-accuracy-note.is-poor { color: var(--su-warning); font-weight: 700; }
+.fc-compass { font-weight: 700; }
+.fc-pickup-soon {
+  margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(30,158,90,0.14);
+  color: var(--su-success); font-weight: 800; font-size: 0.84rem; display: flex; align-items: center; gap: 6px;
+  animation: su-badge-flash 1.4s ease-in-out infinite;
+}
+@keyframes su-badge-flash { 0%,100% { opacity: 1;} 50% { opacity: 0.55;} }
+
+.motion-badge {
+  font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.02em;
+  background: var(--su-surface); border: 1px solid var(--su-border);
+}
+.motion-badge.moving { color: var(--su-success); }
+.motion-badge.slow { color: var(--su-warning); }
+.motion-badge.stopped { color: var(--su-danger); }
+.motion-badge.offline { color: var(--su-muted); }
+
+/* Route progress stepper */
+#routeProgressCard { }
+.route-stepper { display: flex; overflow-x: auto; padding: 10px 2px 12px; gap: 0; scrollbar-width: thin; }
+.rs-stop { display: flex; flex-direction: column; align-items: center; min-width: 88px; position: relative; flex: none; }
+.rs-stop:not(:last-child)::after {
+  content: ''; position: absolute; top: 13px; left: 50%; width: 100%; height: 3px; background: var(--su-border); z-index: 0; border-radius: 3px;
+}
+.rs-stop.is-passed:not(:last-child)::after { background: var(--su-success); }
+.rs-dot {
+  width: 27px; height: 27px; border-radius: 50%; background: var(--su-surface); border: 3px solid var(--su-border);
+  display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800;
+  color: var(--su-muted); z-index: 1; flex: none;
+}
+.rs-stop.is-passed .rs-dot { background: var(--su-success); border-color: var(--su-success); color: #fff; }
+.rs-stop.is-current .rs-dot { background: var(--su-accent); border-color: var(--su-accent); color: #fff; animation: su-pulse-solid 1.4s ease-in-out infinite; }
+@keyframes su-pulse-solid { 0%,100% { box-shadow: 0 0 0 0 rgba(247,166,0,0.5);} 50% { box-shadow: 0 0 0 7px rgba(247,166,0,0);} }
+.rs-label { font-size: 0.68rem; text-align: center; margin-top: 8px; max-width: 88px; line-height: 1.25; color: var(--su-text); font-weight: 600; }
+.rs-eta { font-size: 0.66rem; color: var(--su-muted); font-weight: 800; margin-top: 2px; }
+
+.stop-marker { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+.stop-marker.passed { background: var(--su-success); }
+.stop-marker.current { background: var(--su-accent); animation: su-pulse-solid 1.4s ease-in-out infinite; }
+.stop-marker.upcoming { background: var(--su-muted); opacity: 0.65; }
+
+/* Bus list */
+body.student-app .bus-card {
+  border: 1px solid var(--su-border); border-radius: var(--su-r-md); padding: 14px 16px; margin-bottom: 10px;
+  background: var(--su-surface); cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+body.student-app .bus-card:hover { transform: translateY(-2px); box-shadow: var(--su-shadow-sm); }
+body.student-app .bus-card.is-selected { border-color: var(--su-primary-2); box-shadow: 0 0 0 3px rgba(47,111,196,0.16); }
+body.student-app .bus-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+body.student-app .bus-title { font-weight: 800; font-size: 0.92rem; }
+body.student-app .bus-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 12px; font-size: 0.78rem; color: var(--su-muted); }
+body.student-app .bus-meta b { color: var(--su-text); font-weight: 700; }
+
+.empty-state {
+  text-align: center; color: var(--su-muted); padding: 34px 14px; font-weight: 600; font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* BOTTOM NAV                                                        */
+/* ---------------------------------------------------------------- */
+.su-bottomnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  display: flex; justify-content: space-around; align-items: center;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  background: var(--su-glass); backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid var(--su-glass-border);
+}
+.su-nav-btn {
+  border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: var(--su-muted); font-size: 0.66rem; font-weight: 700; padding: 6px 10px; border-radius: 14px; cursor: pointer;
+  flex: 1; max-width: 96px;
+}
+.su-nav-btn .su-nav-icon { font-size: 1.15rem; }
+.su-nav-btn.active { color: var(--su-primary); background: rgba(47,111,196,0.1); }
+
+/* SOS floating action button */
+.su-sos-fab {
+  position: fixed; right: 16px; bottom: 78px; z-index: 950;
+  width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #ff5b5b, var(--su-danger)); color: #fff;
+  font-weight: 800; font-size: 0.68rem; letter-spacing: 0.02em;
+  box-shadow: 0 14px 30px -10px rgba(214,51,51,0.65);
+  display: flex; align-items: center; justify-content: center;
+  animation: su-sos-breathe 2.4s ease-in-out infinite;
+}
+.su-sos-fab:active { transform: scale(0.94); }
+@keyframes su-sos-breathe { 0%,100% { box-shadow: 0 14px 30px -10px rgba(214,51,51,0.65);} 50% { box-shadow: 0 14px 34px -6px rgba(214,51,51,0.85);} }
+
+/* ---------------------------------------------------------------- */
+/* Loading shimmer (utility class, opt-in, not auto-applied)         */
+/* ---------------------------------------------------------------- */
+.su-shimmer {
+  background: linear-gradient(90deg, var(--su-surface-2) 25%, var(--su-border) 37%, var(--su-surface-2) 63%);
+  background-size: 400% 100%; animation: su-shimmer 1.4s ease infinite; border-radius: var(--su-r-sm);
+}
+@keyframes su-shimmer { 0% { background-position: 100% 50%;} 100% { background-position: 0 50%;} }
+
+/* Toast restyle (element created by shared api.js, appended to <body>) */
+body.student-app .toast {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(16px);
+  background: var(--su-text); color: var(--su-surface); padding: 11px 18px; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+  z-index: 2000; box-shadow: var(--su-shadow-md); max-width: 88vw; text-align: center;
+}
+body.student-app .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+body.student-app .toast.error { background: var(--su-danger); }
+body.student-app .toast.success { background: var(--su-success); }
+
+/* Responsive tune-up */
+@media (min-width: 760px) {
+  .su-container { padding: 22px 24px 40px; }
+  .su-sheet { border-radius: 26px; margin-top: 16px; border-bottom: 1px solid var(--su-border); }
+}

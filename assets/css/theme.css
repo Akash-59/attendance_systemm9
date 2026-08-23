@@ -1,0 +1,166 @@
+/* ============================================================
+   theme.css — Global Design System
+   Smart Attendance Management System
+   This file is purely presentational. It introduces shared
+   variables, fonts and small utility polish used across every
+   page. It does not rename or remove any class used by markup
+   or JavaScript, so no functionality is affected.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-2: #6366f1;
+    --primary-dark: #3730a3;
+    --secondary: #0ea5e9;
+    --accent: #7c3aed;
+    --success: #16a34a;
+    --success-2: #22c55e;
+    --danger: #e11d48;
+    --warning: #f59e0b;
+    --info: #0891b2;
+    --dark: #111827;
+    --slate: #1e293b;
+    --muted: #64748b;
+    --bg: #f3f4f9;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+
+    --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+    --gradient-success: linear-gradient(135deg, #059669 0%, #22c55e 100%);
+    --gradient-danger: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+    --gradient-dark: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+    --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    --shadow-lg: 0 20px 50px rgba(17, 24, 39, 0.18);
+    --shadow-primary: 0 10px 30px rgba(79, 70, 229, 0.28);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--slate);
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.card-header,
+.btn {
+    font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c7cbe0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a5abcf; }
+
+/* Buttons - richer, consistent look across the whole app */
+.btn {
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+}
+.btn-primary:hover, .btn-primary:focus {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
+}
+
+.btn-success {
+    background: var(--gradient-success);
+    border: none;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+}
+.btn-success:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35); }
+
+.btn-danger {
+    background: var(--gradient-danger);
+    border: none;
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.22);
+}
+.btn-danger:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.32); }
+
+.btn-info {
+    background: var(--gradient-secondary);
+    border: none;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+}
+.btn-info:hover { color: #fff; transform: translateY(-2px); }
+
+.btn-warning:hover, .btn-secondary:hover, .btn-outline-primary:hover,
+.btn-outline-secondary:hover, .btn-outline-danger:hover, .btn-outline-success:hover {
+    transform: translateY(-2px);
+}
+
+/* Cards */
+.card {
+    border-radius: var(--radius);
+}
+
+/* Badges */
+.badge {
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+}
+
+/* Tables */
+.table thead th {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+/* Forms */
+.form-control, .form-select {
+    font-family: 'Inter', sans-serif;
+}
+.form-label {
+    font-weight: 600;
+    color: var(--slate);
+    font-size: 14px;
+}
+
+/* Navbar polish (applies only if page uses Bootstrap navbar) */
+.navbar {
+    backdrop-filter: blur(6px);
+}
+
+/* Fade-in animation utility used lightly across pages */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.card, .stats-card {
+    animation: fadeInUp .45s ease both;
+}
+
+/* Focus rings, accessible + attractive */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.35);
+    outline-offset: 2px;
+}

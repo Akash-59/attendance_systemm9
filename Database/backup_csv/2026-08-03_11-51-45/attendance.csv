@@ -1,0 +1,2 @@
+attendance_id,student_id,session_id,teacher_id,attendance_date,attendance_time,status,device_id,student_ip,network_verified,latitude,longitude,marked_at
+11,45,9,5,2026-07-29,21:39:33,Present,,192.168.100.39,1,,,"2026-07-29 21:39:33"

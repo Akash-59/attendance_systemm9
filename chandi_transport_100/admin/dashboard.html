@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transport Admin Dashboard — Chandi University</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="app-header">
+  <div>
+    <h1>🚍 Chandi University — Transport Admin</h1>
+    <div class="sub">Fleet Monitoring &amp; Transport Management</div>
+  </div>
+  <div class="header-actions">
+    <span id="adminName" class="sub"></span>
+    <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="livemap">Live Map</button>
+    <button class="tab-btn" data-tab="buses">Buses</button>
+    <button class="tab-btn" data-tab="drivers">Drivers</button>
+    <button class="tab-btn" data-tab="stops">Pickup / Destination Points</button>
+    <button class="tab-btn" data-tab="routes">Routes</button>
+    <button class="tab-btn" data-tab="schedules">Schedules</button>
+    <button class="tab-btn" data-tab="sos">SOS Alerts</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="tab-content active" id="tab-overview">
+    <div class="grid grid-4" id="statBoxes"></div>
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Today's Trips</h3></div>
+      <div id="todayTripsTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- LIVE MAP -->
+  <div class="tab-content" id="tab-livemap">
+    <div class="card">
+      <div class="flex-between">
+        <h3 class="mt-0">Live Fleet Map</h3>
+        <span class="muted" id="mapUpdatedAt"></span>
+      </div>
+      <div class="map-wrap"><div id="map"></div></div>
+    </div>
+  </div>
+
+  <!-- BUSES -->
+  <div class="tab-content" id="tab-buses">
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Buses</h3><button class="btn btn-primary btn-sm" onclick="openBusModal()">+ Add Bus</button></div>
+      <div id="busesTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- DRIVERS -->
+  <div class="tab-content" id="tab-drivers">
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Drivers</h3><button class="btn btn-primary btn-sm" onclick="openDriverModal()">+ Add Driver</button></div>
+      <div id="driversTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="tab-content" id="tab-stops">
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Pickup &amp; Destination Points</h3><button class="btn btn-primary btn-sm" onclick="openStopModal()">+ Add Point</button></div>
+      <div id="stopsTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- ROUTES -->
+  <div class="tab-content" id="tab-routes">
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Routes</h3><button class="btn btn-primary btn-sm" onclick="openRouteModal()">+ Add Route</button></div>
+      <div id="routesTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- SCHEDULES -->
+  <div class="tab-content" id="tab-schedules">
+    <div class="card">
+      <div class="flex-between"><h3 class="mt-0">Schedules</h3><button class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ Add Schedule</button></div>
+      <div id="schedulesTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+  <!-- SOS -->
+  <div class="tab-content" id="tab-sos">
+    <div class="card">
+      <h3 class="mt-0">Emergency / SOS Alerts</h3>
+      <div id="sosTable"><p class="empty-state">Loading…</p></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== MODALS ===================== -->
+
+<div class="modal-overlay" id="busModal">
+  <div class="modal-box">
+    <h3 id="busModalTitle">Add Bus</h3>
+    <input type="hidden" id="bus_id">
+    <div class="field"><label>Bus Number</label><input id="bus_number" placeholder="BUS-04"></div>
+    <div class="field"><label>Plate Number</label><input id="bus_plate" placeholder="SHD-104"></div>
+    <div class="field"><label>Capacity</label><input id="bus_capacity" type="number" value="45"></div>
+    <div class="field"><label>Assigned Driver</label><select id="bus_driver"></select></div>
+    <div class="field"><label>Status</label>
+      <select id="bus_status"><option value="active">Active</option><option value="inactive">Inactive</option><option value="maintenance">Maintenance</option></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('busModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveBus()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="driverModal">
+  <div class="modal-box">
+    <h3 id="driverModalTitle">Add Driver</h3>
+    <input type="hidden" id="driver_id">
+    <div class="field"><label>Full Name</label><input id="driver_name"></div>
+    <div class="field"><label>Phone</label><input id="driver_phone"></div>
+    <div class="field"><label>License No.</label><input id="driver_license"></div>
+    <div class="field"><label>Username</label><input id="driver_username"></div>
+    <div class="field"><label>Password <span class="muted" id="pwHint">(min 6 chars)</span></label><input id="driver_password" type="password"></div>
+    <div class="field"><label>Status</label>
+      <select id="driver_status"><option value="active">Active</option><option value="inactive">Inactive</option></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('driverModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDriver()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="stopModal">
+  <div class="modal-box">
+    <h3 id="stopModalTitle">Add Point</h3>
+    <input type="hidden" id="stop_id">
+    <div class="field"><label>Name</label><input id="stop_name" placeholder="e.g. Qasimabad"></div>
+    <div class="field"><label>Latitude</label><input id="stop_lat" type="number" step="0.0000001"></div>
+    <div class="field"><label>Longitude</label><input id="stop_lng" type="number" step="0.0000001"></div>
+    <div class="field"><label>Type</label>
+      <select id="stop_type"><option value="pickup">Pickup Point</option><option value="destination">Destination</option><option value="both">Both</option></select>
+    </div>
+    <p class="muted" style="font-size:0.8rem">Tip: click on a map service to copy coordinates, or use your phone's GPS at the actual stop location.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('stopModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStop()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="routeModal">
+  <div class="modal-box" style="width:560px;">
+    <h3 id="routeModalTitle">Add Route</h3>
+    <input type="hidden" id="route_id">
+    <div class="field"><label>Route Name</label><input id="route_name" placeholder="e.g. Qasimabad - University Route"></div>
+    <div class="field"><label>Description</label><input id="route_desc"></div>
+    <div class="flex-between"><label style="margin-bottom:0;">Onward Stops (Home → University)</label><button class="btn btn-outline btn-sm" onclick="addRouteStopRow('onward')">+ Stop</button></div>
+    <div id="onwardStopsList" style="margin-bottom:14px;"></div>
+    <div class="flex-between"><label style="margin-bottom:0;">Return Stops (University → Home)</label><button class="btn btn-outline btn-sm" onclick="addRouteStopRow('return')">+ Stop</button></div>
+    <div id="returnStopsList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('routeModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveRoute()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="scheduleModal">
+  <div class="modal-box">
+    <h3 id="scheduleModalTitle">Add Schedule</h3>
+    <input type="hidden" id="sched_id">
+    <div class="field"><label>Bus</label><select id="sched_bus"></select></div>
+    <div class="field"><label>Route</label><select id="sched_route"></select></div>
+    <div class="field"><label>Driver</label><select id="sched_driver"></select></div>
+    <div class="field"><label>Trip Label</label><input id="sched_label" placeholder="Morning / Evening Return"></div>
+    <div class="field"><label>Direction</label>
+      <select id="sched_direction"><option value="onward">Onward (Home → University)</option><option value="return">Return (University → Home)</option></select>
+    </div>
+    <div class="field"><label>Departure Time</label><input id="sched_time" type="time"></div>
+    <div class="field"><label>Active Days</label><input id="sched_days" value="Mon,Tue,Wed,Thu,Fri,Sat"></div>
+    <div class="field"><label>Status</label><select id="sched_status"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('scheduleModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSchedule()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

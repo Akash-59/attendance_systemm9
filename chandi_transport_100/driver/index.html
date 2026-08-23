@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Driver App — Chandi University Transport</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <div class="login-logo">🚌</div>
+    <h2>Driver Login</h2>
+    <p class="muted" style="margin-top:-8px;">University of Sindh Transport</p>
+    <form id="loginForm">
+      <div class="field"><label>Username</label><input type="text" id="username" required autocomplete="username"></div>
+      <div class="field"><label>Password</label><input type="password" id="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary btn-block" type="submit" style="padding:16px; font-size:1.05rem;">Sign In</button>
+     <button
+    type="button"
+    class="btn btn-outline-secondary btn-block mt-2"
+    onclick="window.location.href='../index.php';"
+    style="padding:16px; font-size:1.05rem;">
+    ← Go Back
+</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- DRIVER APP VIEW -->
+<div id="appView" style="display:none;">
+  <div class="app-header">
+    <div>
+      <h1>🚌 Driver App</h1>
+      <div class="sub driver-header-name" id="driverNameLabel"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-light btn-sm " onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="status-strip" id="statusStrip"></div>
+
+  <div class="container">
+    <div id="bannerZone"></div>
+
+    <div class="driver-stat-grid" id="statGrid"></div>
+
+    <div class="refresh-row">
+      <button class="refresh-btn" onclick="refreshSchedule()">🔄 Refresh Today's Schedule</button>
+    </div>
+
+    <div id="tripCard">
+      <p class="empty-state">Loading today's trips…</p>
+    </div>
+
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <h3 class="mt-0 mb-0">Trip History</h3>
+      </div>
+      <div class="history-tabs" id="historyTabs">
+        <button class="history-tab" data-range="today" onclick="setHistoryRange('today')">Today</button>
+        <button class="history-tab" data-range="yesterday" onclick="setHistoryRange('yesterday')">Yesterday</button>
+        <button class="history-tab active" data-range="7days" onclick="setHistoryRange('7days')">Last 7 Days</button>
+        <button class="history-tab" data-range="month" onclick="setHistoryRange('month')">Last Month</button>
+      </div>
+      <div id="historyList"><p class="muted">No history yet.</p></div>
+    </div>
+  </div>
+
+  <button class="fab-emergency" onclick="openEmergencyModal()" title="Emergency">⚠</button>
+</div>
+
+<!-- CONFIRM START TRIP MODAL -->
+<div class="modal-overlay confirm-modal" id="confirmStartModal">
+  <div class="modal-box">
+    <h3 id="confirmStartTitle">Start this trip?</h3>
+    <div class="trip-flow-route" id="confirmStartBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-success" id="confirmStartBtn">▶ Start</button>
+      <button class="btn btn-outline" onclick="closeModal('confirmStartModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE REASON MODAL -->
+<div class="modal-overlay" id="pauseModal">
+  <div class="modal-box">
+    <h3>Why are you pausing?</h3>
+    <p class="muted" style="margin-top:-8px;">GPS keeps sharing your location while paused.</p>
+    <div class="reason-grid" id="pauseReasonGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('pauseModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY MODAL -->
+<div class="modal-overlay" id="emergencyModal">
+  <div class="modal-box">
+    <h3 style="color:var(--danger);">🚨 Emergency</h3>
+    <p class="muted" style="margin-top:-8px;">This alerts the transport admin immediately with your live location.</p>
+    <div class="reason-grid" id="emergencyReasonGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('emergencyModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- END TRIP CONFIRM MODAL -->
+<div class="modal-overlay confirm-modal" id="confirmEndModal">
+  <div class="modal-box">
+    <h3>End this trip?</h3>
+    <p class="muted">GPS tracking will stop and this trip will be saved to history.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirmEndBtn">⏹ End Trip</button>
+      <button class="btn btn-outline" onclick="closeModal('confirmEndModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESUME UNFINISHED TRIP MODAL (Smart Trip Resume) -->
+<div class="modal-overlay confirm-modal" id="resumeTripModal">
+  <div class="modal-box">
+    <h3>Unfinished Trip</h3>
+    <p class="muted" style="margin-top:-8px;">You have an unfinished trip.<br>Would you like to resume it?</p>
+    <div class="trip-flow-route" id="resumeTripBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-success" id="resumeTripBtn">▶ Resume Trip</button>
+      <button class="btn btn-outline" onclick="closeModal('resumeTripModal')">Not Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- GENERIC GPS VALIDATION BLOCK MODAL (End Trip / Reached Stop guards) -->
+<div class="modal-overlay confirm-modal" id="blockModal">
+  <div class="modal-box">
+    <h3 id="blockModalTitle" style="color:var(--danger);"></h3>
+    <div class="trip-flow-route" id="blockModalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('blockModal')">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTO ARRIVAL DETECTION MODAL -->
+<div class="modal-overlay confirm-modal" id="autoArrivalModal">
+  <div class="modal-box">
+    <h3 id="autoArrivalTitle">You have arrived.</h3>
+    <p class="muted" style="margin-top:-8px;">Mark this stop as completed?</p>
+    <div class="modal-actions">
+      <button class="btn btn-success" id="autoArrivalConfirmBtn">✅ Mark Completed</button>
+      <button class="btn btn-outline" onclick="closeModal('autoArrivalModal')">Not Yet</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="assets/driver.js"></script>
+</body>
+</html>
